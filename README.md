@@ -42,14 +42,12 @@ Mantenha os nomes das pastas exatamente como abaixo, inclusive as letras maiúsc
 
 ```text
 PP02/
-├── checkpoints/       # pesos e estados de treino (não versionar no Git)
 ├── Figuras/           # figuras PNG dos experimentos
 ├── historico/         # históricos de treinamento por época (CSV)
 ├── notebooks/         # notebook principal
 │   └── PP02_Exp1_a_Exp4_corrigido.ipynb
 ├── particao/          # partição individual das imagens
 │   └── particao.csv
-├── predicao/          # caches de probabilidades/predições
 ├── Tabelas/           # tabelas CSV dos experimentos
 ├── .gitattributes
 ├── .gitignore
