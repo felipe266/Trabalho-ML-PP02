@@ -5,7 +5,6 @@
 **Atividade/componente:** PP02  
 **Instituição:** não identificada nos arquivos do projeto recebidos.
 
-> O nome de instituição e eventuais coautores não aparecem no notebook nem nos artefatos disponibilizados; por isso, não foram presumidos.
 
 Este repositório contém o notebook dos Experimentos 1 a 4 e os artefatos de resultados. **A execução oficial é feita no Google Colab**, pelo notebook `notebooks/PP02_Exp1_a_Exp4_corrigido.ipynb`.
 
