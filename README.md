@@ -1,6 +1,6 @@
 # PP02 — Diagnóstico de Doenças Foliares com Redes Convolucionais
 
-**Autor identificado no projeto:** Felipe Rodrigues de Oliveira  
+**Autor identificado no projeto:** Felipe Rodrigues de Oliveira , Davi Ramalho Castro Pinheiro  
 **Professor responsável:** Prof. Alan Rocha  
 **Atividade/componente:** PP02  
 **Instituição:** não identificada nos arquivos do projeto recebidos.
