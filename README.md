@@ -1,11 +1,9 @@
 # PP02 — Diagnóstico de Doenças Foliares com Redes Convolucionais
 
-**Autor identificado no projeto:** Felipe Rodrigues de Oliveira  
+**Autores identificados no projeto:** Felipe Rodrigues de Oliveira e Davi Ramalho Castro Pinheiro  
 **Professor responsável:** Prof. Alan Rocha  
 **Atividade/componente:** PP02  
 **Instituição:** não identificada nos arquivos do projeto recebidos.
-
-> O nome de instituição e eventuais coautores não aparecem no notebook nem nos artefatos disponibilizados; por isso, não foram presumidos.
 
 Este repositório contém o notebook dos Experimentos 1 a 4 e os artefatos de resultados. **A execução oficial é feita no Google Colab**, pelo notebook `notebooks/PP02_Exp1_a_Exp4_corrigido.ipynb`.
 
@@ -39,19 +37,19 @@ Os números são os resultados registrados nos CSVs históricos incluídos no pa
 
 ## 3. Estrutura do repositório
 
-Mantenha os nomes das pastas exatamente como abaixo, inclusive as letras maiúsculas, pois o Colab utiliza Linux e diferencia maiúsculas de minúsculas.
+Mantenha os nomes das pastas exatamente como abaixo, inclusive as letras maiúsculas, pois o Colab utiliza Linux e diferencia maiúsculas de minúsculas. As pastas `checkpoints/` e `predicao/` e os demais artefatos necessários à reprodução devem ser obtidos pelo Google Drive indicado na Seção 5.
 
 ```text
 PP02/
-├── checkpoints/       # pesos e estados de treino (não versionar no Git)
 ├── Figuras/           # figuras PNG dos experimentos
 ├── historico/         # históricos de treinamento por época (CSV)
-├── notebooks/         # notebook principal
+├── notebooks/        # notebook principal
 │   └── PP02_Exp1_a_Exp4_corrigido.ipynb
 ├── particao/          # partição individual das imagens
 │   └── particao.csv
-├── predicao/          # caches de probabilidades/predições
 ├── Tabelas/           # tabelas CSV dos experimentos
+├── checkpoints/       # checkpoints e metadados baixados do Google Drive
+├── predicao/          # caches de probabilidades/predições, quando disponíveis
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
@@ -59,7 +57,7 @@ PP02/
 └── requirements.txt
 ```
 
-O notebook foi ajustado para ler e gravar diretamente nesses diretórios. Não é necessário renomear pastas nem editar células manualmente.
+O notebook foi ajustado para ler e gravar diretamente nesses diretórios. Não é necessário renomear pastas nem editar células manualmente. Os checkpoints não devem ser versionados no Git; devem ser baixados do Google Drive conforme as instruções da Seção 6.
 
 ## 4. Ambiente e dependências
 
@@ -74,11 +72,18 @@ Se alguma dependência adicional estiver ausente, execute no Colab, após montar
 %pip install -r "/content/drive/MyDrive/PP02/requirements.txt"
 ```
 
-## 5. Obtenção das bases de dados
+## 5. Obtenção das bases de dados e dos arquivos do projeto
 
-As bases não são armazenadas no Git. O notebook baixa os dados necessários durante a execução.
+**Antes de executar o notebook, acesse o link do Google Drive abaixo e baixe os arquivos e pastas disponibilizados para o projeto.** Esses arquivos incluem os artefatos necessários para reproduzir os resultados já obtidos, especialmente os checkpoints, a partição utilizada e os arquivos de resultados.
+
+**Google Drive — arquivos do projeto PP02:**  
+<https://drive.google.com/drive/folders/1VDCZ-NDHQ-OxkRKrTeUFomblnAUszlJb?usp=sharing>
+
+Após o download, extraia os arquivos, quando necessário, e copie as pastas para `Meu Drive/PP02/`, preservando os nomes e a estrutura de diretórios apresentados na Seção 3. **Não execute o notebook antes de baixar e organizar os arquivos do Drive**, pois a ausência dos checkpoints ou da partição original pode impedir a reprodução dos resultados sem retreinamento.
 
 ### PlantVillage
+
+A base PlantVillage também pode ser obtida diretamente da fonte indicada abaixo. O notebook utiliza sua versão colorida, com 38 classes.
 
 - Repositório: <https://github.com/spMohanty/PlantVillage-Dataset>
 - Diretório usado: `PlantVillage-Dataset/raw/color/` (versão colorida).
@@ -91,13 +96,24 @@ Usada no pré-treinamento da FolhaNet no Experimento 4.
 - Download oficial: <https://cs231n.stanford.edu/tiny-imagenet-200.zip>
 - Diretório temporário no Colab: `/content/tiny-imagenet-200/`.
 
-Como esses dados ficam no armazenamento temporário do Colab, poderão ser baixados novamente em outra sessão.
+As bases de dados são armazenadas temporariamente no ambiente do Colab e poderão precisar ser baixadas novamente em outra sessão. Os arquivos de resultados e checkpoints, por sua vez, devem ser mantidos no Google Drive para que possam ser reutilizados.
 
 ## 6. Checkpoints: obtenção e uso sem retreinamento
 
-Os pesos treinados e estados de retomada ficam em `checkpoints/` e **não devem ser versionados no Git**. Para reproduzir tabelas e figuras sem retreinar, obtenha a pasta `checkpoints/` original, preservando sua estrutura interna e os arquivos de metadados (`config.json`, `concluido.json` e estados de cada execução). O pré-treinamento da FolhaNet também precisa estar presente.
+Os pesos treinados e estados de retomada ficam em `checkpoints/` e **não devem ser versionados no Git**. Eles estão disponibilizados na pasta compartilhada do Google Drive do projeto:
 
-**Onde obter:** a pasta original está no Google Drive do projeto, em `Meu Drive/PP02/checkpoints/`. Copie essa pasta para o mesmo caminho no Drive usado pela sua sessão do Colab. O material recebido para esta documentação não contém um link público de compartilhamento; por isso, nenhum URL foi inventado. Para pessoas sem acesso ao Drive original, o responsável pelo projeto deve conceder acesso ou compartilhar a pasta separadamente.
+**Link para baixar os checkpoints e os demais arquivos:**  
+<https://drive.google.com/drive/folders/1VDCZ-NDHQ-OxkRKrTeUFomblnAUszlJb?usp=sharing>
+
+Para reproduzir as tabelas e figuras sem retreinar as redes:
+
+1. Acesse o link do Google Drive indicado acima.
+2. Baixe os arquivos e pastas disponibilizados. É necessário baixar a pasta `checkpoints/` completa, preservando sua estrutura interna.
+3. Copie a pasta `checkpoints/` para `Meu Drive/PP02/checkpoints/`.
+4. Mantenha os arquivos de metadados, incluindo `config.json`, `concluido.json` e os estados de cada execução.
+5. Verifique também se os arquivos do pré-treinamento da FolhaNet, utilizados no Experimento 4, estão presentes.
+
+**Importante:** não basta baixar somente o notebook. Para reproduzir os resultados registrados sem retreinar as redes, é indispensável baixar os checkpoints e seus metadados no link do Google Drive e colocá-los nos caminhos esperados pelo notebook. Baixe também os demais artefatos disponibilizados no Drive, como a partição original, os históricos, as tabelas, as figuras e os caches de predição, quando presentes.
 
 Os pesos oficiais do ImageNet fornecidos pelo TorchVision não substituem os checkpoints específicos das execuções deste projeto nem os pesos do pré-treinamento da FolhaNet na Tiny ImageNet. Se os checkpoints personalizados estiverem ausentes ou incompatíveis com a configuração atual, o notebook poderá treinar novamente as redes correspondentes.
 
@@ -111,7 +127,7 @@ arquivo,classe,conjunto
 
 A coluna `conjunto` identifica `treino`, `val` ou `teste`. **Mantenha e versione exatamente o CSV utilizado nos experimentos reportados.** Não substitua esse arquivo por `resumo_particao_historico.csv`: este último contém somente as quantidades por subconjunto e não identifica a alocação de cada imagem.
 
-Se `particao/particao.csv` não existir, a célula 2.1 do notebook gera o arquivo com a semente 42 e o salva no diretório correto. Para reproduzir os resultados já registrados, use o CSV original, não uma partição recém-gerada sem verificar a correspondência com os checkpoints.
+O arquivo original `particao/particao.csv` deve ser baixado do Google Drive do projeto, junto com os demais artefatos. Se o arquivo não existir, a célula 2.1 do notebook gera um novo arquivo com a semente 42 e o salva no diretório correto. Para reproduzir os resultados já registrados, use o CSV original, não uma partição recém-gerada sem verificar a correspondência com os checkpoints.
 
 ## 8. Sementes e configurações principais
 
@@ -127,13 +143,13 @@ A configuração oficial é `MODO_RAPIDO = False` e `FRACAO_TREINO = 1.0`. Não 
 
 ## 9. Execução no Google Colab
 
-1. Coloque a pasta `PP02` diretamente em **Meu Drive**, preservando a estrutura da Seção 3.
+1. Baixe os arquivos do Google Drive indicado na Seção 5 e coloque a pasta `PP02` diretamente em **Meu Drive**, preservando a estrutura de diretórios.
 2. Confira se o notebook está em `Meu Drive/PP02/notebooks/PP02_Exp1_a_Exp4_corrigido.ipynb`.
 3. Abra <https://colab.research.google.com/> e use **Arquivo → Abrir notebook → Google Drive** para abrir o notebook.
 4. No Colab, selecione **Ambiente de execução → Alterar o tipo de ambiente de execução → GPU**.
 5. Execute as células em ordem, do início ao fim, usando **Ambiente de execução → Executar tudo** (`Ctrl+F9`) e autorize o acesso ao Google Drive quando solicitado.
 
-O notebook já monta o Drive e grava os arquivos nos diretórios `checkpoints/`, `Figuras/`, `historico/`, `particao/`, `predicao/` e `Tabelas/`. Nenhuma edição manual nas células 0.4 ou 2.1 é necessária.
+O notebook já monta o Drive e grava os arquivos nos diretórios `checkpoints/`, `Figuras/`, `historico/`, `particao/`, `predicao/` e `Tabelas/`. Nenhuma edição manual nas células 0.4 ou 2.1 é necessária, desde que os arquivos originais tenham sido baixados e estejam nos caminhos esperados.
 
 `MODO_RAPIDO = True` serve apenas para depuração, com menos dados e épocas; não reproduz os resultados oficiais. Para execução oficial, mantenha `MODO_RAPIDO = False`.
 
@@ -148,7 +164,7 @@ Se o Colab interromper a sessão, reconecte e execute o notebook novamente. A re
 - `checkpoints/`: pesos e metadados necessários para inferência e retomada sem retreinar.
 - `predicao/`: caches de probabilidades/predições, quando disponíveis.
 
-Para reproduzir os resultados sem retreinamento, mantenha juntos: o notebook desta versão, `particao/particao.csv`, os checkpoints e respectivos metadados, os históricos e os caches de predição existentes. Não misture arquivos de execuções ou versões diferentes do notebook.
+Para reproduzir os resultados sem retreinamento, baixe do Google Drive os arquivos e pastas do projeto e mantenha juntos: o notebook desta versão, `particao/particao.csv`, os checkpoints e respectivos metadados, os históricos e os caches de predição existentes. Utilize também as tabelas e figuras já disponibilizadas para consultar os resultados registrados. Não misture arquivos de execuções ou versões diferentes do notebook.
 
 ## 11. Licença
 
